@@ -1,0 +1,11 @@
+[package]
+name = "tg-hls-uploader"
+version = "0.2.0"
+edition = "2021"
+description = "Track separator, multi-quality encoder, 10s HLS chunker, and resumable Telegram uploader."
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "fs", "sync"] }

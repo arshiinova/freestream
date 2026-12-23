@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreeStream — Distributed Streaming</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <span>FreeStream</span>
+    </div>
+    <input id="searchInput" class="search" type="search" placeholder="Search movies..." aria-label="Search movies" />
+    <div class="topbar-actions">
+      <button id="nodePill" class="node-pill" title="Click to manage node URLs">
+        <span class="dot offline"></span>
+        <span>Checking nodes...</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="player-section">
+      <div class="video-frame">
+        <video id="video" controls playsinline crossorigin="anonymous"></video>
+      </div>
+      <div id="statusBanner" class="banner" role="alert"></div>
+
+      <div class="now-playing">
+        <div>
+          <h1 id="movieTitle">Select a movie</h1>
+          <div id="movieMeta" class="muted small"></div>
+        </div>
+        <button id="watchToggle" class="ghost-btn" title="Save to Watchlist">+ Watchlist</button>
+      </div>
+
+      <div class="controls-bar">
+        <label class="ctrl">
+          Quality
+          <select id="qualitySelect" aria-label="Quality">
+            <option value="-1">Auto</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          Audio
+          <select id="audioSelect" aria-label="Audio language"></select>
+        </label>
+        <label class="ctrl">
+          Subtitles
+          <select id="subSelect" aria-label="Subtitles">
+            <option value="-1">Off</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          Speed
+          <select id="speedSelect" aria-label="Playback speed">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </label>
+        <div id="streamInfo" class="stream-info muted small">Idle</div>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="catalog-head">
+        <div id="langFilters" class="chips"></div>
+      </div>
+      <div id="libraryGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="nodeDialog" class="dialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Phone Nodes & Failover Pool</h2>
+      <p class="muted small">One HTTPS URL per line (Cloudflare Tunnel / Tailscale Funnel / LAN). Automatically picks the fastest online node and switches mid-video if one drops.</p>
+      <textarea id="nodesTextarea" rows="6" spellcheck="false" placeholder="https://node1.example.com&#10;https://node2.example.com"></textarea>
+      <div id="nodeStatusList" class="node-status-list"></div>
+      <div class="dialog-actions">
+        <button id="saveNodesBtn" type="button" class="primary-btn">Save & Reconnect</button>
+        <button type="submit" class="ghost-btn">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
